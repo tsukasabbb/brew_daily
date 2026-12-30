@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BREW DAILY — 2026年12月31日（Thu）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber:   #C8860A;
+            --amber2:  #F5A623;
+            --ink:     #0F0C08;
+            --ink2:    #3D2B1F;
+            --muted:   #7A6A5A;
+            --paper:   #F9F6F0;
+            --card:    #FFFFFF;
+            --rule:    #D4C4A8;
+            --blue:    #1A4E8C;
+            --blue-bg: #EBF2FB;
+            --malt:    #8B5E00;
+            --hop:     #2E6B1A;
+            --water:   #1A4E8C;
+            --adjunct: #7A3A8C;
+            --nav-h:   52px;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { font-size:17px; scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 8px); }
+        body {
+            font-family:'Noto Serif JP',Georgia,serif;
+            background:var(--paper);
+            color:var(--ink);
+            line-height:1.9;
+            -webkit-font-smoothing:antialiased;
+        }
+
+        /* ════ MASTHEAD ════ */
+        .masthead {
+            background:var(--ink);
+            color:#fff;
+            padding:2.2rem 1.5rem 1.6rem;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+        }
+        .masthead::before {
+            content:'';
+            position:absolute; inset:0;
+            background:repeating-linear-gradient(
+                90deg,
+                rgba(200,134,10,.07) 0px, rgba(200,134,10,.07) 1px,
+                transparent 1px, transparent 60px
+            );
+            pointer-events:none;
+        }
+        .masthead-eyebrow {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.65rem;
+            letter-spacing:.35em;
+            color:var(--amber2);
+            text-transform:uppercase;
+            margin-bottom:.8rem;
+        }
+        .masthead-title {
+            font-family:'Playfair Display','Noto Serif JP',serif;
+            font-size:clamp(2.8rem,8vw,5.5rem);
+            font-weight:900;
+            letter-spacing:.06em;
+            color:#fff;
+            line-height:1;
+            text-shadow:0 2px 24px rgba(200,134,10,.3);
+        }
+        .masthead-rule {
+            border:none;
+            height:1px;
+            background:linear-gradient(90deg,transparent,var(--amber),transparent);
+            margin:.9rem auto;
+            width:min(480px,80%);
+        }
+        .masthead-meta {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.68rem;
+            color:rgba(255,255,255,.55);
+            display:flex;
+            justify-content:center;
+            gap:1.5rem;
+            flex-wrap:wrap;
+        }
+        .masthead-meta span { display:flex; align-items:center; gap:.35rem; }
+        .masthead-editor {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            color:rgba(255,255,255,.65);
+            letter-spacing:.05em;
+            margin-bottom:.6rem;
+        }
+        .masthead-tagline {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            color:rgba(255,255,255,.4);
+            margin-top:.7rem;
+            letter-spacing:.08em;
+        }
+
+        /* ════ GREETING ════ */
+        .greeting-band {
+            background:var(--paper);
+            border-bottom:1px solid var(--rule);
+            padding:1.2rem var(--side);
+            max-width:var(--max-w);
+            margin:0 auto;
+            width:100%;
+        }
+        .greeting-text {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.88rem;
+            color:var(--ink2);
+            line-height:1.8;
+            margin-bottom:.3rem;
+        }
+        .greeting-link {
+            margin-top:.6rem;
+            font-size:.82rem;
+        }
+        .greeting-link a {
+            color:var(--amber);
+            text-decoration:none;
+            border-bottom:1px solid currentColor;
+            padding-bottom:1px;
+        }
+        .greeting-link a:hover { color:var(--ink); }
+
+        /* ════ NAV ════ */
+        .category-nav {
+            background:var(--ink);
+            border-top:1px solid #2a2218;
+            height:var(--nav-h);
+            display:flex;
+            align-items:stretch;
+            justify-content:center;
+            position:sticky;
+            top:0;
+            z-index:200;
+            box-shadow:0 2px 12px rgba(0,0,0,.4);
+        }
+        .nav-filter, .nav-archive {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            font-weight:700;
+            letter-spacing:.1em;
+            color:rgba(255,255,255,.5);
+            text-decoration:none;
+            padding:0 1.1rem;
+            display:flex;
+            align-items:center;
+            gap:.45rem;
+            border:none;
+            background:none;
+            cursor:pointer;
+            position:relative;
+            transition:color .2s;
+            white-space:nowrap;
+        }
+        .nav-filter::after {
+            content:'';
+            position:absolute;
+            bottom:0; left:50%; right:50%;
+            height:2px;
+            background:var(--amber2);
+            transition:left .2s, right .2s;
+        }
+        .nav-filter:hover, .nav-archive:hover { color:rgba(255,255,255,.9); }
+        .nav-filter.active { color:#fff; }
+        .nav-filter.active::after { left:0; right:0; }
+        .nav-dot {
+            width:7px; height:7px;
+            border-radius:50%;
+            flex-shrink:0;
+        }
+        .nav-badge {
+            font-size:.6rem;
+            background:rgba(255,255,255,.12);
+            color:rgba(255,255,255,.5);
+            border-radius:9px;
+            padding:.05rem .42rem;
+            font-weight:500;
+        }
+        .nav-filter.active .nav-badge {
+            background:var(--amber);
+            color:#fff;
+        }
+        .nav-sep {
+            width:1px;
+            background:rgba(255,255,255,.1);
+            align-self:center;
+            height:60%;
+            flex-shrink:0;
+        }
+        .nav-archive {
+            border-left:1px solid rgba(255,255,255,.1);
+            margin-left:.5rem;
+            padding-left:1.2rem;
+            color:var(--amber2);
+            opacity:.8;
+        }
+        .nav-archive:hover { opacity:1; }
+
+        /* ════ MAIN ════ */
+        main {
+            max-width:760px;
+            margin:0 auto;
+            padding:2.8rem 1.5rem 5rem;
+        }
+        .section-heading {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.65rem;
+            font-weight:700;
+            letter-spacing:.28em;
+            text-transform:uppercase;
+            color:var(--amber);
+            border-bottom:1px solid var(--rule);
+            padding-bottom:.6rem;
+            margin-bottom:2.2rem;
+            display:flex;
+            align-items:center;
+            gap:.6rem;
+        }
+        .section-heading::before {
+            content:''; display:block;
+            width:18px; height:2px; background:var(--amber);
+        }
+
+        /* ════ ARTICLE ════ */
+        .article {
+            background:var(--card);
+            border-left:4px solid var(--cat-color, var(--muted));
+            border-radius:0 4px 4px 0;
+            padding:1.8rem 2rem 1.6rem;
+            margin-bottom:1.6rem;
+            box-shadow:0 1px 4px rgba(0,0,0,.06);
+            transition:opacity .25s, transform .25s;
+        }
+        .article.hidden {
+            display:none;
+        }
+        .article-kicker {
+            display:flex;
+            align-items:center;
+            gap:.6rem;
+            margin-bottom:.7rem;
+        }
+        .article-rank {
+            font-family:'Playfair Display',serif;
+            font-size:1.7rem;
+            font-weight:900;
+            color:var(--rule);
+            line-height:1;
+            min-width:2rem;
+        }
+        .article-category {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.62rem;
+            font-weight:700;
+            letter-spacing:.15em;
+            color:#fff;
+            background:var(--cat-color, var(--muted));
+            padding:.18rem .65rem;
+            border-radius:2px;
+        }
+        .article-popularity { margin-left:auto; font-size:.75rem; color:var(--amber2); }
+        .article-headline {
+            font-family:'Noto Serif JP',serif;
+            font-size:1.3rem;
+            font-weight:700;
+            line-height:1.55;
+            color:var(--ink);
+            margin-bottom:.6rem;
+        }
+        .article-deck {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.85rem;
+            font-weight:500;
+            color:var(--ink2);
+            border-left:3px solid var(--amber);
+            padding-left:.75rem;
+            margin-bottom:.85rem;
+            line-height:1.65;
+        }
+        .article-byline {
+            display:flex;
+            gap:1rem;
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.68rem;
+            color:var(--muted);
+            padding-bottom:.75rem;
+            border-bottom:1px solid var(--rule);
+            margin-bottom:1.1rem;
+            flex-wrap:wrap;
+        }
+        .article-body p {
+            font-size:.95rem;
+            line-height:1.95;
+            color:#3D2B1F;
+            margin-bottom:1.1em;
+            text-align:justify;
+        }
+        .article-body p:last-child { margin-bottom:0; }
+        .analysis {
+            background:var(--blue-bg);
+            border-left:3px solid var(--blue);
+            padding:.9rem 1.1rem;
+            margin-top:1.3rem;
+            border-radius:0 3px 3px 0;
+        }
+        .analysis-label {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.62rem;
+            font-weight:700;
+            letter-spacing:.18em;
+            text-transform:uppercase;
+            color:var(--blue);
+            display:block;
+            margin-bottom:.4rem;
+        }
+        .analysis p {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.82rem;
+            line-height:1.85;
+            color:#1a2a3a;
+        }
+        .article-source {
+            margin-top:1.1rem;
+            font-family:'Noto Sans JP',sans-serif;
+        }
+        .article-source a {
+            font-size:.72rem;
+            color:var(--blue);
+            text-decoration:none;
+            border-bottom:1px solid currentColor;
+            padding-bottom:1px;
+            opacity:.8;
+        }
+        .article-source a:hover { opacity:1; color:var(--amber); }
+
+        /* ── no-results ── */
+        .no-results {
+            text-align:center;
+            padding:3rem;
+            color:var(--muted);
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.85rem;
+            display:none;
+        }
+
+        /* ════ FOOTER ════ */
+        .site-footer {
+            background:var(--ink);
+            color:rgba(255,255,255,.35);
+            text-align:center;
+            padding:2.5rem 1rem;
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.7rem;
+            line-height:2;
+        }
+        .site-footer strong { color:var(--amber2); }
+        .footer-links { margin-top:.6rem; display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; }
+        .footer-links a { color:rgba(255,255,255,.45); text-decoration:none; }
+        .footer-links a:hover { color:var(--amber2); }
+
+        /* ════ RESPONSIVE ════ */
+        @media(max-width:600px) {
+            html { font-size:15px; }
+            main { padding:1.8rem 1rem 3.5rem; }
+            .article { padding:1.3rem 1.2rem 1.2rem; }
+            .article-headline { font-size:1.15rem; }
+            .nav-filter, .nav-archive { padding:0 .7rem; font-size:.65rem; }
+            .nav-badge { display:none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="masthead" style="background-color:#0F0C08;">
+        <p class="masthead-eyebrow" style="color:#F5A623;">世界のブルワリー最新情報マガジン</p>
+        <h1 class="masthead-title" style="color:#ffffff;">BREW DAILY</h1>
+        <div class="masthead-rule" style="background-color:#C8860A;"></div>
+        <p class="masthead-editor" style="color:rgba(255,255,255,.65);">✍ 編集者　高橋司（株式会社ベアレン醸造所営業部長／岩手日独協会会長）</p>
+        <div class="masthead-meta">
+            <span style="color:rgba(255,255,255,.55);">📅 2026年12月31日（Thu） 発行</span>
+            <span style="color:rgba(255,255,255,.55);">🍺 麦芽・ホップ・水・副原料 Top 6</span>
+            <span style="color:rgba(255,255,255,.55);">✦ Powered by Claude AI</span>
+        </div>
+        <p class="masthead-tagline" style="color:rgba(255,255,255,.4);">ビール業界関係者のための毎日の情報誌</p>
+    </header>
+
+    <div class="greeting-band">
+        <p class="greeting-text">いつもご覧いただきありがとうございます。編集者の高橋司です。</p>
+        <p class="greeting-text">本日の最新号をお届けします。世界の醸造所・業界団体の公式情報を AI が収集・翻訳・解説しています。</p>
+        <p class="greeting-link"><a href="https://tsukasabbb.github.io/brew_daily/">▶ 最新号をブラウザで読む　https://tsukasabbb.github.io/brew_daily/</a></p>
+    </div>
+
+    <nav class="category-nav" aria-label="カテゴリフィルター" style="background-color:#0F0C08;">
+        <button class="nav-filter active" onclick="filter(this,'all')" style="color:#ffffff;">
+            <span class="nav-dot" style="background-color:#888"></span>すべて
+            <span class="nav-badge" style="background-color:#C8860A;color:#ffffff;">6</span>
+        </button>
+        <span class="nav-sep" style="background-color:rgba(255,255,255,.15);"></span>
+        <button class="nav-filter" onclick="filter(this,'麦芽')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#8B5E00"></span>麦芽
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">6</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'ホップ')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#2E6B1A"></span>ホップ
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">0</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'水')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#1A4E8C"></span>水
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">0</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'副原料')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#7A3A8C"></span>副原料
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">0</span>
+        </button>
+        <span class="nav-sep" style="background-color:rgba(255,255,255,.15);"></span>
+        <a class="nav-archive" href="https://tsukasabbb.github.io/brew_daily/archive.html" target="_blank" rel="noopener" style="color:#F5A623;">📚 バックナンバー</a>
+    </nav>
+
+    <main>
+
+        <p class="section-heading">Today's Ranking — Top 6</p>
+
+        <article class="article" id="article-1" data-category="麦芽" style="--cat-color:#8B6914">
+            <div class="article-kicker">
+                <span class="article-rank">01</span>
+                <span class="article-category">🌾 麦芽</span>
+                <span class="article-popularity">⭐⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">パウラナー、旧エッティンガーのゴータ工場の生産能力を年170万ヘクトリットルから350万ヘクトリットルへ倍増の計画　ドイツの「ビール離れ」の中で大型投資</h2>
+            <p class="article-deck">投資額は「数千万ユーロ台の後半」、州が約200万ユーロを助成　従業員は180人から220人に　同じ12月にはパーダーボルン醸造所がデンマークのロイヤル・ユニブリューに売却</p>
+            <div class="article-byline">
+                <span>Lebensmittel Zeitung／Wirtschaftsjournal</span>
+                <span>ドイツ</span>
+                <span>発表日: 2026年12月29日</span>
+            </div>
+            <div class="article-body">
+                <p>ドイツの食品業界紙Lebensmittel Zeitungは2026年12月29日、ミュンヘンのパウラナーがテューリンゲン州ゴータの醸造所に投資し、生産能力をほぼ倍にすると伝えた。パウラナーは2023年1月1日、大手エッティンガーからこの醸造所を引き継いでいる。</p>
+                <p>経済紙Wirtschaftsjournalが12月27日に報じた内容によると、現在の生産能力は年170万ヘクトリットルで、これを350万ヘクトリットルに引き上げる。引き継いだ2023年時点では約140万ヘクトリットルだった。ディルク・シュタイネバッハ社長は投資額を「数千万ユーロ台の後半」としており、テューリンゲン州も約200万ユーロを助成する。従業員は現在の180人から40人増え、220人になる見込みだ。完成時期は示されていない。</p>
+                <p>パウラナー・ブラウエライ・グルッペは、シェルクフーバー・グループが70%、ハイネケンが30%を持つ。業界誌inside getränkeは12月28日、この投資を「パーダーボルン醸造所の買収の代わり」と見出しで伝えた。そのパーダーボルン醸造所については、ヴァルシュタイナーを傘下に持つハウス・クラマー・グループが12月17日、デンマークのロイヤル・ユニブリューに売ると発表している。売却額は明らかにされず、2027年1〜3月の完了を目指す。ロイヤル・ユニブリューはこの工場で主にアフリカや米州向けの輸出用ビールを造る計画だ。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察</span>
+                <p>ドイツではビールの販売量が減り、醸造所の閉鎖や売却が相次いでいる。その中で、伸びているパウラナーは「工場を買う」のではなく「自社の工場を大きくする」道を選んだ。売れるブランドに生産が集まり、それ以外の工場は輸出向けに使われるか閉じられる。ドイツのビール業界の二極化が、この12月の二つのニュースによく表れている。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.lebensmittelzeitung.net/industrie/nachrichten/brauereien-paulaner-investiert-in-standort-gotha-195055" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-2" data-category="麦芽" style="--cat-color:#8B6914">
+            <div class="article-kicker">
+                <span class="article-rank">02</span>
+                <span class="article-category">🌾 麦芽</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">オランダのビール税、2027年1月1日から約2.6%上がり、今後は毎年インフレに合わせて自動で引き上げ　小規模醸造所の軽減税率も2028年に廃止へ</h2>
+            <p class="article-deck">通常税率は1ヘクトリットル・アルコール1%あたり8.12ユーロから8.33ユーロに　5%のピルスで比べるとベルギーの約1.7倍、ドイツの約4倍　ノンアルコールは対象外</p>
+            <div class="article-byline">
+                <span>Bière Grand Cru</span>
+                <span>オランダ</span>
+                <span>発表日: 2026年12月30日</span>
+            </div>
+            <div class="article-body">
+                <p>ベルギーのビール専門誌Bière Grand Cruは2026年12月30日、オランダのビールの酒税が2027年1月1日に上がると伝えた。通常の税率は1ヘクトリットルあたり、アルコール度数1%ごとに8.12ユーロから8.33ユーロへ、約2.6%上がる。小規模醸造所向けの税率も7.51ユーロから7.71ユーロになる。2027年からは、インフレ率に合わせて毎年自動的に引き上げられる仕組みになる。ノンアルコールビールには税がかからない。</p>
+                <p>記事によると、ピルス(30cl×24本)1ケースで約9セント、度数8.5%のトリペル(33cl×24本)1ケースで17セント余りの値上がりになる(付加価値税込み)。さらに2028年1月1日からは、年20万ヘクトリットルまでを造る独立系醸造所に認められている7.5%の軽減がなくなる。業界団体CRAFTは、年1,142ヘクトリットルを造る醸造所の場合、値上げ分を価格に乗せられず、インフレ率が2.6%だとすると、2028年までに利益が約58%減ると試算している。</p>
+                <p>度数5%のピルスで1ヘクトリットルあたりの税額を比べると、オランダ(2027年)は41.65ユーロ、ベルギー(2026年)は24.05ユーロ、ドイツ(2026年)は9.44ユーロ。オランダ醸造者協会、CRAFT、王立オランダ外食業協会は数か月にわたり反対運動を続け、15,443人分の署名も集めたが、決定は変わらなかった。業界は販売の減少や、国境を越えた買い物の増加を心配している。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察</span>
+                <p>日本でも2026年10月にビール系飲料の酒税が一本化されたばかりだが、オランダは「毎年インフレに合わせて自動で上げる」という方式を取った。一度決まると議論なしに上がり続けるため、醸造所にとっては先が読みやすい半面、値上げの圧力がずっと続く。ノンアルコールは非課税のため、ノンアルコールへの移行をさらに後押しする可能性もある。小規模醸造所の軽減廃止は、日本のクラフト醸造所にとっても他人事ではない論点だ。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://biergrandcru.be/nederlandse-bieraccijns-stijgt-2027-concept/" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-3" data-category="麦芽" style="--cat-color:#8B6914">
+            <div class="article-kicker">
+                <span class="article-rank">03</span>
+                <span class="article-category">🌾 麦芽</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">【ベルギー】ディースト市で786人が一斉に「デュベル」を注ぎ世界記録　7月に大阪で作られた682人の記録を上回る、デュベル・モルトガットのCEOが寄付を倍に</h2>
+            <p class="article-deck">地元のビールクラブ「デ・ビアテンペル」が主催、執行官が人数を確認　参加費15ユーロと会社の上乗せで約2万1,000ユーロをVRTの年末チャリティーへ</p>
+            <div class="article-byline">
+                <span>Euro Weekly News</span>
+                <span>ベルギー</span>
+                <span>発表日: 2026年12月29日</span>
+            </div>
+            <div class="article-body">
+                <p>欧州のニュースサイトEuro Weekly Newsは2026年12月29日、ベルギー・フラームス=ブラバント州ディーストで12月19日(土)、786人が同時にデュベルをグラスに注ぎ、世界記録を作ったと伝えた。それまでの記録は、2026年7月に大阪で作られた682人だった。人数は執行官が確認した。</p>
+                <p>主催したのは地元のビールクラブ「デ・ビアテンペル(De Biertempel)」。参加者はグラスを45度に傾け、瓶の口がグラスの縁に触れないように注ぐというルールに従った。会場は当初、聖スルピティウス教会の予定だったが、大司教区への苦情で許可が取り消され、ベギン会院地区にある、今は教会として使われていない聖カタリナ教会に移った。ベルギー国内のこれまでの記録は、2025年にクノック=ヘイストで作られた408人だった。</p>
+                <p>参加費は1人15ユーロで、約1万500ユーロが集まった。デュベルを造るデュベル・モルトガットのミシェル・モルトガットCEOがこれを倍にすると約束し、合計は約2万1,000ユーロとなった。寄付金は、フランデレン地方の公共放送VRTが毎年行う年末のチャリティー「デ・ヴァームステ・ウェーク(De Warmste Week)」に贈られる。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察</span>
+                <p>デュベルは注ぎ方で泡と香りが大きく変わるビールとして知られ、専用グラスに45度で注ぐ作法そのものがブランドの一部になっている。注ぎ方の記録を日本とベルギーで競い合っているのは、日本のファンの多さを示している。消費が落ちているベルギーで、ファンクラブが中心となって地域のチャリティーと結びつける形は、醸造所と地元の関係づくりとして参考になる。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://euroweeklynews.com/world-news/belgium-news/786-beer-lovers-make-belgian-history-in-a-church-and-raise-21-000-for-charity.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-4" data-category="麦芽" style="--cat-color:#8B6914">
+            <div class="article-kicker">
+                <span class="article-rank">04</span>
+                <span class="article-category">🌾 麦芽</span>
+                <span class="article-popularity">⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">オランダ・テセル島の家族経営醸造所「テセラー」、島内に自前の製麦所を建設　2027年春から大麦の粒から瓶詰めまで島の中で完結へ</h2>
+            <p class="article-deck">これまで島の大麦はベルギーやドイツで麦芽にしていた　1回1,500キロを仕込み、まずはピルスナー麦芽から　屋根の太陽光パネル424枚と240kWhの蓄電池で電気をまかなう</p>
+            <div class="article-byline">
+                <span>Bière Grand Cru</span>
+                <span>オランダ</span>
+                <span>発表日: 2026年12月28日</span>
+            </div>
+            <div class="article-body">
+                <p>ベルギーのビール専門誌Bière Grand Cruは2026年12月28日、オランダ北部のテセル島にある家族経営のテセラー醸造所(Tesselaar Familiebrouwerij Diks)が、島内に自前の製麦所を建てていると伝えた。2027年春からは、大麦の粒からビールの瓶詰めまで、すべてを島の中で行えるようになる見込みだ。</p>
+                <p>これまでテセル島で育てた大麦は、ベルギーやドイツに運んで麦芽にしていた。新しい製麦所は1回に1,500キロの大麦を仕込める。最初の大麦は隣の農家バート・カイザー氏から仕入れる。当初はピルスナー麦芽を造り、色の濃い麦芽は後で加える可能性があるという。</p>
+                <p>製麦所で使う電気は、屋根に並べた424枚の太陽光パネルで発電し、240kWhの蓄電池にためて使う。創業者のマウリス・ディクス氏は2025年に日々の経営を次の世代に引き継いでいる。投資額や大麦の作付面積は明らかにされていない。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察</span>
+                <p>大手の製麦会社の工場閉鎖が欧州で続く一方、小さな醸造所が自分で麦芽を造る動きも出てきた。1回1,500キロは大手と比べればごく小さいが、「島で育て、島で麦芽にし、島で造る」というわかりやすい物語は、観光客の多い島の醸造所にとって大きな売りになる。日本でも地元産の大麦を使う醸造所は増えているが、製麦は県外や海外に頼ることが多く、小型の製麦設備は今後の選択肢の一つになりそうだ。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://biergrandcru.be/tesselaar-eigen-mouterij-texel/" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-5" data-category="麦芽" style="--cat-color:#8B6914">
+            <div class="article-kicker">
+                <span class="article-rank">05</span>
+                <span class="article-category">🌾 麦芽</span>
+                <span class="article-popularity">⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">岩手・盛岡のベアレン醸造所、冬のスタウト4種を販売中　盛岡のナガサワコーヒー監修「コーヒースタウト」は豆をグアテマラに替え初のリニューアル</h2>
+            <p class="article-deck">「チョコレートスタウト」「ミルクチョコレートスタウト」に加え、度数4.5%の数量限定「ドライチョコレートスタウト」(希望小売価格462円)も</p>
+            <div class="article-byline">
+                <span>ビアなび(craftbeers.fun)</span>
+                <span>日本・岩手</span>
+                <span>発表日: 2026年12月30日</span>
+            </div>
+            <div class="article-body">
+                <p>クラフトビール情報サイトのビアなびは2026年12月30日、岩手県盛岡市のベアレン醸造所が冬向けのスタウト4種を販売していると伝えた。「チョコレートスタウト」と「ミルクチョコレートスタウト」は12月10日に発表された。</p>
+                <p>12月18日には「コーヒースタウト」と「ドライチョコレートスタウト」が発表された。コーヒースタウトは盛岡のナガサワコーヒーが監修し、今回が初めてのリニューアル。使う豆をグアテマラ産に替え、焙煎を深くして香りとコクを強めた。ドライチョコレートスタウトは度数4.5%、希望小売価格462円(税込)の数量限定品となっている。</p>
+                <p>4種は北山工場の直売店、ベアレンのウェブショップのほか、岩手県内のスーパーや酒店で買える。同じ記事では、神奈川県茅ヶ崎市で2027年1月9日から11日まで「第6回 茅ヶ崎十間坂ビアフェス」が開かれ、40以上のタップのビールを通常より約2割安く出すことも紹介されている。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察</span>
+                <p>寒い時期に濃い色のビールを飲んでもらうには、チョコレートやコーヒーといった、飲む人にとってなじみのある味の入り口が役に立つ。地元の焙煎店と組んだコーヒースタウトは、豆を替えて作り直すことで毎年の楽しみにもなる。度数を抑えた「ドライ」版を加えたのは、軽めのビールを求める人が増えている流れにも合っている。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://craftbeers.fun/archives/15422" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-6" data-category="麦芽" style="--cat-color:#8B6914">
+            <div class="article-kicker">
+                <span class="article-rank">06</span>
+                <span class="article-category">🌾 麦芽</span>
+                <span class="article-popularity">⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">米ワシントンDC周辺の醸造所20か所に聞いた「2026年のビール」　閉鎖が相次ぐ一方、カスクエールを5割増やした醸造所や、度数3%台のビールが話題に</h2>
+            <p class="article-deck">GABFで「年間最優秀醸造所」に選ばれたミエザ・ブレンダリーも登場　原料や缶の値上がり、関税、飲む量の減少が共通の悩み</p>
+            <div class="article-byline">
+                <span>DC Beer</span>
+                <span>米国</span>
+                <span>発表日: 2026年12月30日</span>
+            </div>
+            <div class="article-body">
+                <p>ワシントンDCのビール情報サイトDC Beerは2026年12月30日、DC、メリーランド州、バージニア州の醸造所やビール店に2026年を振り返ってもらった記事を掲載した。回答を寄せたのは約20の醸造所・店。多くが2026年は閉鎖が多い年だったと答えたが、閉鎖の総数は示されていない。オセロットやヘンスフォースの閉鎖を惜しむ声もあった。</p>
+                <p>伸びた話題もある。ブルージャケットは2026年にカスクエール(樽で熟成させて手で注ぐエール)の生産を50%増やし、販売先も広げた。ミエザ・ブレンダリーは2026年のグレート・アメリカン・ビア・フェスティバル(GABF)で「年間最優秀醸造所・醸造家」に選ばれた。ハーンドンのホークリー・ブルーイングやアーリントンのソレスなど、新しく開いた店もある。</p>
+                <p>商品では、度数3.5%のウエストコーストIPA「スモール・フライ」(クッシュワ)や、度数3.4%のチェコ式ペールラガー「エイト」(ソジャーン×ハイサイド)など、度数の低いビールが目立った。各社が挙げた流れは、ラガーの伸び、原料や缶の値上がり、関税の影響、度数の低いビールの人気、そして飲む量の減少だった。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察</span>
+                <p>米国のクラフト市場は縮んでいるが、カスクエールや低アルコールのラガーのように、「量より飲みやすさや体験」で伸びている分野もある。度数3%台でもしっかり味のあるビールは、日本でも飲む量を減らしたい人に向けて広がる余地がある。年末の振り返り記事は、閉鎖の数だけでは見えない、現場の工夫を知る手がかりになる。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://dcbeer.com/2026/12/30/2026-beer-in-review/" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <p class="no-results" id="no-results">該当する記事がありません</p>
+    </main>
+
+    <script>
+    function filter(btn, cat) {
+        document.querySelectorAll('.nav-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        let visible = 0;
+        document.querySelectorAll('article.article').forEach(a => {
+            const show = cat === 'all' || a.dataset.category === cat;
+            a.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+        document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+    }
+    </script>
+
+    <footer class="site-footer" style="background-color:#0F0C08;">
+        <p style="color:rgba(255,255,255,.55);"><strong style="color:#F5A623;">BREW DAILY</strong> — ビール業界関係者のための毎日の情報誌</p>
+        <p style="color:rgba(255,255,255,.55);">編集者：高橋司（株式会社ベアレン醸造所営業部長／岩手日独協会会長）</p>
+        <p style="color:rgba(255,255,255,.55);">2026年12月31日（Thu） 発行 &nbsp;|&nbsp; 世界の醸造所公式情報を AI が自動収集・日本語翻訳・解説</p>
+        <div class="footer-links">
+            <a href="https://tsukasabbb.github.io/brew_daily/archive.html" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">📚 バックナンバー</a>
+            <a href="https://tsukasabbb.github.io/brew_daily/subscribe.html" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">📧 メルマガ登録</a>
+        </div>
+    </footer>
+
+</body>
+</html>
